@@ -9,5 +9,35 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-181939-6582-KMVConjecture8PerfectEvolutionAlgebraPORC",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each dimension $n$ and each prime power $q=p^e$ with $e\\ge 1$, let $N_n(q)$ be the number of $\\mathbb F_q$-algebra isomorphism classes of perfect $n$-dimensional evolution algebras. Is $N_n(q)$ polynomial on residue classes of $q$ for every $n$? More precisely, for each $n$ do there exist a positive integer $M$ and polynomials $P_0,\\ldots,P_{M-1}\\in\\mathbb Q[X]$ such that\n$$\nN_n(q)=P_{q\\bmod M}(q)\n$$\nfor every prime power $q$? The modulus $M$ and the polynomials may depend on $n$.",
+          "title": "Kaygorodov–Martín González–Viruel Conjecture 8 on PORC counting of perfect evolution algebras",
+          "value": "For a fixed dimension, the conjecture makes the exact count recoverable from finitely many rational polynomials. The order of the field determines the value by selecting a polynomial from its residue class modulo a dimension-dependent integer."
+        },
+        "zh": {
+          "statement": "对每个维数 $n$ 和每个素数幂 $q=p^e$（$e\\ge 1$），记 $N_n(q)$ 为 $n$ 维完美演化 $\\mathbb F_q$-代数的 $\\mathbb F_q$-代数同构类数。对每个 $n$，$N_n(q)$ 是否都是按 $q$ 的剩余类取多项式值的函数（PORC）？具体而言，是否存在正整数 $M$ 和多项式 $P_0,\\ldots,P_{M-1}\\in\\mathbb Q[X]$，使得对每个素数幂 $q$ 都有\n$$\nN_n(q)=P_{q\\bmod M}(q)\n$$\n模数 $M$ 和各多项式可以依赖于 $n$。",
+          "title": "Kaygorodov–Martín González–Viruel 猜想 8：完美演化代数的 PORC 计数",
+          "value": "猜想把固定维数下的精确计数化为有限个有理系数多项式的求值。只需知道域的阶数，即可按它对一个依赖于维数的模数所取的剩余类选定多项式。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ivan Kaygorodov",
+          "Cándido Martín González",
+          "Antonio Viruel"
+        ],
+        "locator": "arXiv:2610.22248v1, §2.3, Conjecture 8 (PORC counting), pp. 28–29.",
+        "path": "README.md",
+        "prior_credit": "Kaygorodov, Martín González and Viruel posed Conjecture 8. Wei and Zou established the general orbit-counting formula and gave low-dimensional formulas. Dylan Z. Liu proves the PORC assertion for every positive dimension and every finite field in Theorem 1.3, with an explicit dimension-dependent modulus. Liu also corrects the dimension-four example at field order five in Remark 5.2.",
+        "revision": "c35c0a7ff0e509dd0b32db28ad54173f40e87265",
+        "sha256": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e"
+      },
+      "state": "preparing",
+      "target_digest": "25b9d7c4ca377ce7774788b59074e08c7c3245ee2099760ca50b1a9d2fa13ee7"
+    }
+  }
 }
