@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty matrix is invertible. The construction applies to characteristic two without division.",
+      "clause": "perfect-product",
+      "conclusion": "The product span is the row span, so perfection is equivalent to nonzero determinant.",
+      "definitions": "Rows record the natural-basis squares. The product has coordinate j equal to the sum of a_ij x_i y_i over i.",
+      "dependencies": "Survey §1.1, pp. 3–4 and the Lean definitions PORCPerfectEvolutionMatrix and porcEvolutionMul.",
+      "hypotheses": "Distinct natural-basis vectors multiply to zero and multiplication is bilinear.",
+      "nonvacuity": "The identity matrix is an instance in every dimension.",
+      "quantifiers": "Every n-by-n structure matrix over the field is considered.",
+      "scope_and_credit": "The paper uses a row for each square. Transposing gives the column convention used in the action formula of Wei–Zou and Liu.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Natural-basis choices are identified by transport of multiplication. There is one class in dimension zero.",
+      "clause": "isomorphism-classes",
+      "conclusion": "The quotient identifies precisely isomorphic products and its cardinality counts each class once.",
+      "definitions": "LinearEquiv packages a linear bijection. The displayed equality is multiplicativity.",
+      "dependencies": "Survey §1.1 and Theorem 4, Wei–Zou Corollary 1.1, and the Lean finite quotient.",
+      "hypotheses": "Both matrices represent products of the same dimension over the same field.",
+      "nonvacuity": "Identity, inverse and composition give the setoid laws. The finite quotient contains the class of the identity matrix.",
+      "quantifiers": "The equivalence requires one linear bijection preserving all products.",
+      "scope_and_credit": "Wei and Zou give the monomial orbit model. The Lean definition uses algebra isomorphism directly.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Powers of two and nonprime orders occur, including q = 2, 4 and 9.",
+      "clause": "prime-power-orders",
+      "conclusion": "The count ranges over the field orders in the original conjecture.",
+      "definitions": "GaloisField p e has order p^e and is a representative of the unique finite-field isomorphism type of that order.",
+      "dependencies": "Mathlib GaloisField.card and uniqueness of finite fields of a given order.",
+      "hypotheses": "Primality and positive exponent describe the valid finite-field orders.",
+      "nonvacuity": "Every prime yields an instance already at exponent one.",
+      "quantifiers": "Every prime and every positive exponent is quantified after the dimension and PORC witnesses.",
+      "scope_and_credit": "The odd-prime range in the source governs the computational examples. The conjecture itself ranges over every finite field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Indices beyond M and residues without prime-power representatives impose no conditions. At n = 0 the constant polynomial one suffices.",
+      "clause": "porc-witnesses",
+      "conclusion": "There is one rational polynomial available for each residue class.",
+      "definitions": "The family is indexed by naturals and the used indices q mod M are exactly in the range reserved for residue representatives.",
+      "dependencies": "The PORC property in §2.3 and Liu Theorem 1.3, §4.",
+      "hypotheses": "The same data serve every field order for the chosen n.",
+      "nonvacuity": "The positive modulus partitions all field orders and the statement requires equality even at the smallest field order.",
+      "quantifiers": "For each n one positive modulus and one family are fixed before the prime power is chosen.",
+      "scope_and_credit": "Kaygorodov, Martín González and Viruel posed the criterion. Liu gives a dimension-dependent modulus for every positive dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Small orders and characteristic two are included. In dimension zero the cardinality is one.",
+      "clause": "count-equality",
+      "conclusion": "This is an exact polynomial value formula at every allowable argument.",
+      "definitions": "The natural quotient cardinality is viewed in ℚ and the residue-selected polynomial is evaluated at the same order q.",
+      "dependencies": "GaloisField.card, the finite quotient and rational polynomial evaluation.",
+      "hypotheses": "The dimension, modulus and family are those quantified above.",
+      "nonvacuity": "The quotient is finite and nonempty and every field order selects a single residue.",
+      "quantifiers": "The equality holds at each prime-power order.",
+      "scope_and_credit": "Liu Theorem 1.3 proves this entire positive-dimensional equality. The zero-dimensional case was independently checked against the frozen Lean definitions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aec5f1dd0b6f64b4c4ea1a6f48842c1589f64f9cc938804479a4d68cfbe3064c",
+  "repository": "lean4human/L4H-20261208-181939-6582-KMVConjecture8PerfectEvolutionAlgebraPORC",
+  "reviewer_operation": "site-review-uYHFzY6U_JfByW3dt5xfCBJHKHDOzbkERzkRJVqzElw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed PDF and HTML give one exact counting assertion. The natural-basis square vectors recover every product via bilinearity. Perfection is equivalent to invertibility, and the quotient identifies precisely the isomorphisms over the chosen field. Field orders are enumerated by positive prime powers, including characteristic two. The modulus is chosen once per dimension. The same family covers every field order. Rational coefficients are sufficient even if the original wording leaves them implicit. On an infinite residue domain a polynomial of degree d with integer values is recovered by rational interpolation at d + 1 of those integer arguments. A finite residue domain admits rational interpolation on all its points. In dimension zero the quotient has one element, checked independently in Lean. The frozen copies match the publication request and review digest. Wei and Zou give the orbit count and low-dimensional formulas. Liu Theorem 1.3 provides a written proof for every positive dimension. The related results on idempotents, fixed-field asymptotics and graph isomorphism have separate scopes.",
+  "source_digest": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e",
+  "target_id": "proposition"
+}
