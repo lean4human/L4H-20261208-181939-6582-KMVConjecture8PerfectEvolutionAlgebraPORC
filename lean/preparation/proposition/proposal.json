@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Equivalently, the structure matrix $(a_{ij})$ is invertible.",
+      "id": "perfect-product",
+      "lean_fragment": "{ A : Matrix (Fin n) (Fin n) K // A.det ≠ 0 }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Isomorphisms are $\\mathbb F_q$-linear bijections preserving multiplication.",
+      "id": "isomorphism-classes",
+      "lean_fragment": "r A B := ∃ f : (Fin n → K) ≃ₗ[K] (Fin n → K),\n    ∀ x y, f (porcEvolutionMul A x y) = porcEvolutionMul B (f x) (f y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each dimension $n$ and each prime power $q=p^e$ with $e\\ge 1$",
+      "id": "prime-power-orders",
+      "lean_fragment": "∀ (p e : ℕ) [Fact p.Prime], 0 < e →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The modulus $M$ and the polynomials may depend on $n$.",
+      "id": "porc-witnesses",
+      "lean_fragment": "∀ n : ℕ, ∃ M : ℕ, 0 < M ∧ ∃ P : ℕ → Polynomial ℚ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "N_n(q)=P_{q\\bmod M}(q)",
+      "id": "count-equality",
+      "lean_fragment": "(porcEvolutionClassCount (GaloisField p e) n : ℚ) =\n        (P (p ^ e % M)).eval ((p ^ e : ℕ) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c35c0a7ff0e509dd0b32db28ad54173f40e87265",
+  "reading": {
+    "en": {
+      "contribution": "The target states the full PORC property. For each dimension one positive modulus and a family of rational polynomials serve all prime powers, including powers of two.",
+      "credit": "Ivan Kaygorodov, Cándido Martín González and Antonio Viruel posed Conjecture 8 in arXiv:2610.22248v1, §2.3, pp. 28–29. Yangjiang Wei and Yi Ming Zou gave the orbit model, Burnside formula and low-dimensional formulas. Dylan Z. Liu supplies the full written proof in Theorem 1.3 and §4 of Counting perfect evolution algebras over finite fields (2026). https://doi.org/10.5281/zenodo.23607776",
+      "motivation": "Wei and Zou used Burnside’s lemma to count finite-field isomorphism classes of perfect evolution algebras and gave explicit formulas through dimension four. The survey asks whether each fixed dimension always has an exact count that is polynomial on residue classes of the field order.",
+      "statement": "For each dimension $n$ and each prime power $q=p^e$ with $e\\ge 1$, let $N_n(q)$ be the number of $\\mathbb F_q$-algebra isomorphism classes of perfect $n$-dimensional evolution algebras. Is $N_n(q)$ polynomial on residue classes of $q$ for every $n$? More precisely, for each $n$ do there exist a positive integer $M$ and polynomials $P_0,\\ldots,P_{M-1}\\in\\mathbb Q[X]$ such that\n$$\nN_n(q)=P_{q\\bmod M}(q)\n$$\nfor every prime power $q$? The modulus $M$ and the polynomials may depend on $n$.",
+      "title": "Kaygorodov–Martín González–Viruel Conjecture 8 on PORC counting of perfect evolution algebras"
+    },
+    "zh": {
+      "contribution": "冻结命题保留完整的 PORC 性质。每个维数可选一个正模数和一族有理系数多项式，对所有素数幂域阶成立，包含二的正整数次幂。",
+      "credit": "Ivan Kaygorodov、Cándido Martín González 与 Antonio Viruel 在 arXiv:2610.22248v1 第 2.3 节第 28–29 页提出猜想 8。Yangjiang Wei 与 Yi Ming Zou 给出轨道模型、Burnside 公式和低维公式。Dylan Z. Liu 在 2026 年的《Counting perfect evolution algebras over finite fields》定理 1.3 和第 4 节给出完整书面证明。https://doi.org/10.5281/zenodo.23607776",
+      "motivation": "Wei 与 Zou 用 Burnside 引理对有限域上完美演化代数的同构类计数，并给出至四维的显式公式。综述询问任意固定维数是否都能按域阶的剩余类给出精确计数公式。",
+      "statement": "对每个维数 $n$ 和每个素数幂 $q=p^e$（$e\\ge 1$），记 $N_n(q)$ 为 $n$ 维完美演化 $\\mathbb F_q$-代数的 $\\mathbb F_q$-代数同构类数。对每个 $n$，$N_n(q)$ 是否都是按 $q$ 的剩余类取多项式值的函数（PORC）？具体而言，是否存在正整数 $M$ 和多项式 $P_0,\\ldots,P_{M-1}\\in\\mathbb Q[X]$，使得对每个素数幂 $q$ 都有\n$$\nN_n(q)=P_{q\\bmod M}(q)\n$$\n模数 $M$ 和各多项式可以依赖于 $n$。",
+      "title": "Kaygorodov–Martín González–Viruel 猜想 8：完美演化代数的 PORC 计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-181939-6582-KMVConjecture8PerfectEvolutionAlgebraPORC",
+  "review_scope": {
+    "boundary_cases": "The domain includes characteristic two and small fields. The empty matrix has determinant one and the zero-dimensional product has one class. Residues without prime-power representatives can use any polynomial.",
+    "correspondence": {
+      "conclusion": "The exact number of isomorphism classes equals the evaluation at q of the rational polynomial indexed by the residue of q modulo the chosen modulus.",
+      "correspondence": "Transport into coordinates in a natural basis gives an invertible structure matrix and every such matrix gives a perfect product. The quotient identifies precisely products carried into one another by a linear equivalence. Finite fields of a given order are isomorphic, so using GaloisField preserves the count.",
+      "definitions": "In §1.1 distinct natural-basis elements multiply to zero and the squares span the product space. Over a field the rows recording the squares span the whole space exactly when the structure matrix has nonzero determinant.",
+      "hypotheses": "A dimension is fixed before choosing the modulus and polynomial family. Every prime power of positive exponent occurs. Isomorphisms are linear over the same field.",
+      "reviewer": "site-review-uYHFzY6U_JfByW3dt5xfCBJHKHDOzbkERzkRJVqzElw",
+      "scope": "One exact counting assertion is posed. Question 21 asks for growing-dimension asymptotics over a fixed field and includes nonperfect algebras. Conjecture 2 concerns idempotent distributions and Question 50 concerns isomorphism complexity.",
+      "source_statement": "Conjecture 8 asserts that in each dimension the number of isomorphism classes of perfect evolution algebras over the field of order q is polynomial in q on each residue class modulo some integer."
+    },
+    "dependencies": "The target uses three pinned Mathlib imports. GaloisField.card gives the field order. Wei–Zou’s orbit model and Liu’s later Theorem 1.3 give the orbit interpretation and full written result, respectively.",
+    "domains": "The dimension is a natural number. The prime p and positive exponent e give q = p^e. The witnesses are a positive natural modulus and rational-coefficient polynomials.",
+    "nonvacuity": "The identity matrix gives a perfect product in every dimension. The quotient is finite because the set of structure matrices over a finite field is finite.",
+    "preparer": "site-publication-c35c0a7ff0e509dd0b32db28ad54173f40e87265",
+    "reviewer": "site-review-uYHFzY6U_JfByW3dt5xfCBJHKHDOzbkERzkRJVqzElw",
+    "source_sha256": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e",
+    "target_digest": "25b9d7c4ca377ce7774788b59074e08c7c3245ee2099760ca50b1a9d2fa13ee7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ivan Kaygorodov",
+      "Cándido Martín González",
+      "Antonio Viruel"
+    ],
+    "locator": "arXiv:2610.22248v1, §2.3, Conjecture 8 (PORC counting), pp. 28–29.",
+    "path": "README.md",
+    "prior_credit": "Kaygorodov, Martín González and Viruel posed Conjecture 8. Wei and Zou established the general orbit-counting formula and gave low-dimensional formulas. Dylan Z. Liu proves the PORC assertion for every positive dimension and every finite field in Theorem 1.3, with an explicit dimension-dependent modulus. Liu also corrects the dimension-four example at field order five in Remark 5.2.",
+    "revision": "c35c0a7ff0e509dd0b32db28ad54173f40e87265",
+    "sha256": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e"
+  },
+  "source_digest": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e",
+  "sources": {
+    "README.md": {
+      "sha256": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.FieldTheory.Finite.GaloisField\nimport Mathlib.LinearAlgebra.Matrix.Determinant.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- Rows record the squares of the vectors in the chosen natural basis. -/\nabbrev PORCPerfectEvolutionMatrix (K : Type) [Field K] (n : ℕ) :=\n  { A : Matrix (Fin n) (Fin n) K // A.det ≠ 0 }\n\n/-- The bilinear product with the given structure matrix. -/\ndef porcEvolutionMul {K : Type} [Field K] {n : ℕ}\n    (A : PORCPerfectEvolutionMatrix K n) (x y : Fin n → K) : Fin n → K :=\n  fun j => ∑ i, A.val i j * x i * y i\n\n/-- Identify structure matrices when their multiplications are isomorphic over K. -/\ndef porcEvolutionIso (K : Type) [Field K] (n : ℕ) :\n    Setoid (PORCPerfectEvolutionMatrix K n) where\n  r A B := ∃ f : (Fin n → K) ≃ₗ[K] (Fin n → K),\n    ∀ x y, f (porcEvolutionMul A x y) = porcEvolutionMul B (f x) (f y)\n  iseqv := by\n    constructor\n    · intro A\n      exact ⟨LinearEquiv.refl K _, fun _ _ => rfl⟩\n    · rintro A B ⟨f, hf⟩\n      refine ⟨f.symm, fun x y => f.injective ?_⟩\n      simpa only [LinearEquiv.apply_symm_apply] using (hf (f.symm x) (f.symm y)).symm\n    · rintro A B C ⟨f, hf⟩ ⟨g, hg⟩\n      refine ⟨f.trans g, fun x y => ?_⟩\n      change g (f (porcEvolutionMul A x y)) = porcEvolutionMul C (g (f x)) (g (f y))\n      rw [hf, hg]\n\n/-- The number of isomorphism classes over the finite field K. -/\nnoncomputable def porcEvolutionClassCount (K : Type) [Field K] [Finite K] (n : ℕ) : ℕ :=\n  Nat.card (Quotient (porcEvolutionIso K n))\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, ∃ M : ℕ, 0 < M ∧ ∃ P : ℕ → Polynomial ℚ,\n    ∀ (p e : ℕ) [Fact p.Prime], 0 < e →\n      (porcEvolutionClassCount (GaloisField p e) n : ℚ) =\n        (P (p ^ e % M)).eval ((p ^ e : ℕ) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "25b9d7c4ca377ce7774788b59074e08c7c3245ee2099760ca50b1a9d2fa13ee7"
+  },
+  "target_id": "proposition"
+}
