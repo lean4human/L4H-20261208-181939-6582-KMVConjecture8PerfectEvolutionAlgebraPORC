@@ -24,6 +24,30 @@
           "value": "猜想把固定维数下的精确计数化为有限个有理系数多项式的求值。只需知道域的阶数，即可按它对一个依赖于维数的模数所取的剩余类选定多项式。"
         }
       },
+      "review": {
+        "boundary_cases": "The domain includes characteristic two and small fields. The empty matrix has determinant one and the zero-dimensional product has one class. Residues without prime-power representatives can use any polynomial.",
+        "correspondence": {
+          "conclusion": "The exact number of isomorphism classes equals the evaluation at q of the rational polynomial indexed by the residue of q modulo the chosen modulus.",
+          "correspondence": "Transport into coordinates in a natural basis gives an invertible structure matrix and every such matrix gives a perfect product. The quotient identifies precisely products carried into one another by a linear equivalence. Finite fields of a given order are isomorphic, so using GaloisField preserves the count.",
+          "definitions": "In §1.1 distinct natural-basis elements multiply to zero and the squares span the product space. Over a field the rows recording the squares span the whole space exactly when the structure matrix has nonzero determinant.",
+          "hypotheses": "A dimension is fixed before choosing the modulus and polynomial family. Every prime power of positive exponent occurs. Isomorphisms are linear over the same field.",
+          "reviewer": "site-review-uYHFzY6U_JfByW3dt5xfCBJHKHDOzbkERzkRJVqzElw",
+          "scope": "One exact counting assertion is posed. Question 21 asks for growing-dimension asymptotics over a fixed field and includes nonperfect algebras. Conjecture 2 concerns idempotent distributions and Question 50 concerns isomorphism complexity.",
+          "source_statement": "Conjecture 8 asserts that in each dimension the number of isomorphism classes of perfect evolution algebras over the field of order q is polynomial in q on each residue class modulo some integer."
+        },
+        "dependencies": "The target uses three pinned Mathlib imports. GaloisField.card gives the field order. Wei–Zou’s orbit model and Liu’s later Theorem 1.3 give the orbit interpretation and full written result, respectively.",
+        "domains": "The dimension is a natural number. The prime p and positive exponent e give q = p^e. The witnesses are a positive natural modulus and rational-coefficient polynomials.",
+        "evidence": {
+          "audit_sha256": "69062db44cd1072bb2a3f7675f46e2de6601a0e87ca7fb3f52db20119664563b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aec5f1dd0b6f64b4c4ea1a6f48842c1589f64f9cc938804479a4d68cfbe3064c"
+        },
+        "nonvacuity": "The identity matrix gives a perfect product in every dimension. The quotient is finite because the set of structure matrices over a finite field is finite.",
+        "preparer": "site-publication-c35c0a7ff0e509dd0b32db28ad54173f40e87265",
+        "reviewer": "site-review-uYHFzY6U_JfByW3dt5xfCBJHKHDOzbkERzkRJVqzElw",
+        "source_sha256": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e",
+        "target_digest": "25b9d7c4ca377ce7774788b59074e08c7c3245ee2099760ca50b1a9d2fa13ee7"
+      },
       "source": {
         "authors": [
           "Ivan Kaygorodov",
@@ -36,7 +60,7 @@
         "revision": "c35c0a7ff0e509dd0b32db28ad54173f40e87265",
         "sha256": "04fed14ab35b8cab43767509021e52d2ddc554b71b0ac51048cebff74bc9b66e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "25b9d7c4ca377ce7774788b59074e08c7c3245ee2099760ca50b1a9d2fa13ee7"
     }
   }
